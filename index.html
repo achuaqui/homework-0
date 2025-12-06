@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nota Continua - Grow Your Musical Garden</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <h1 class="title">Nota Continua</h1>
+            <p class="subtitle">A Focus App for the Basso Continuo Community</p>
+            <nav class="nav-tabs">
+                <button class="nav-btn active" data-view="focus">Focus</button>
+                <button class="nav-btn" data-view="garden">Garden</button>
+                <button class="nav-btn" data-view="stats">Stats</button>
+            </nav>
+        </header>
+
+        <!-- Focus View -->
+        <main id="focus-view" class="view active">
+            <div class="focus-container">
+                <!-- Note Display Area -->
+                <div class="note-stage">
+                    <div class="staff-lines">
+                        <div class="staff-line"></div>
+                        <div class="staff-line"></div>
+                        <div class="staff-line"></div>
+                        <div class="staff-line"></div>
+                        <div class="staff-line"></div>
+                    </div>
+                    <div class="growing-note" id="growing-note">
+                        <svg class="note-svg" viewBox="0 0 100 200" id="note-svg">
+                            <!-- Note will be drawn here dynamically -->
+                        </svg>
+                    </div>
+                    <div class="figured-bass" id="figured-bass"></div>
+                </div>
+
+                <!-- Timer Display -->
+                <div class="timer-display" id="timer-display">
+                    <span class="time-remaining" id="time-remaining">25:00</span>
+                    <span class="timer-label" id="timer-label">Select duration to begin</span>
+                </div>
+
+                <!-- Duration Selector -->
+                <div class="duration-selector" id="duration-selector">
+                    <button class="duration-btn" data-minutes="5">
+                        <span class="duration-time">5</span>
+                        <span class="duration-note">♬</span>
+                    </button>
+                    <button class="duration-btn" data-minutes="10">
+                        <span class="duration-time">10</span>
+                        <span class="duration-note">♪</span>
+                    </button>
+                    <button class="duration-btn" data-minutes="15">
+                        <span class="duration-time">15</span>
+                        <span class="duration-note">♩</span>
+                    </button>
+                    <button class="duration-btn active" data-minutes="25">
+                        <span class="duration-time">25</span>
+                        <span class="duration-note">𝅗𝅥</span>
+                    </button>
+                    <button class="duration-btn" data-minutes="30">
+                        <span class="duration-time">30</span>
+                        <span class="duration-note">𝅝</span>
+                    </button>
+                    <button class="duration-btn" data-minutes="60">
+                        <span class="duration-time">60</span>
+                        <span class="duration-note">𝄐</span>
+                    </button>
+                </div>
+
+                <!-- Control Buttons -->
+                <div class="controls">
+                    <button class="control-btn primary" id="start-btn">Begin Practice</button>
+                    <button class="control-btn secondary hidden" id="cancel-btn">Abandon</button>
+                </div>
+
+                <!-- Motivational Quote -->
+                <div class="quote-container">
+                    <p class="quote" id="quote">"Music is the arithmetic of sounds as optics is the geometry of light."</p>
+                    <span class="quote-author" id="quote-author">— Claude Debussy</span>
+                </div>
+            </div>
+        </main>
+
+        <!-- Garden View -->
+        <section id="garden-view" class="view">
+            <div class="garden-container">
+                <h2 class="garden-title">Your Musical Garden</h2>
+                <p class="garden-subtitle">Notes grown through focused practice</p>
+
+                <!-- Grand Staff Display -->
+                <div class="grand-staff">
+                    <div class="clef treble-clef">𝄞</div>
+                    <div class="staff treble-staff">
+                        <div class="staff-line"></div>
+                        <div class="staff-line"></div>
+                        <div class="staff-line"></div>
+                        <div class="staff-line"></div>
+                        <div class="staff-line"></div>
+                        <div class="notes-container" id="treble-notes"></div>
+                    </div>
+                    <div class="clef bass-clef">𝄢</div>
+                    <div class="staff bass-staff">
+                        <div class="staff-line"></div>
+                        <div class="staff-line"></div>
+                        <div class="staff-line"></div>
+                        <div class="staff-line"></div>
+                        <div class="staff-line"></div>
+                        <div class="notes-container" id="bass-notes"></div>
+                    </div>
+                </div>
+
+                <!-- Note Collection Summary -->
+                <div class="collection-summary">
+                    <div class="note-type-count">
+                        <span class="note-symbol">♬</span>
+                        <span class="count" id="sixteenth-count">0</span>
+                    </div>
+                    <div class="note-type-count">
+                        <span class="note-symbol">♪</span>
+                        <span class="count" id="eighth-count">0</span>
+                    </div>
+                    <div class="note-type-count">
+                        <span class="note-symbol">♩</span>
+                        <span class="count" id="quarter-count">0</span>
+                    </div>
+                    <div class="note-type-count">
+                        <span class="note-symbol">𝅗𝅥</span>
+                        <span class="count" id="half-count">0</span>
+                    </div>
+                    <div class="note-type-count">
+                        <span class="note-symbol">𝅝</span>
+                        <span class="count" id="whole-count">0</span>
+                    </div>
+                    <div class="note-type-count">
+                        <span class="note-symbol">𝄐</span>
+                        <span class="count" id="fermata-count">0</span>
+                    </div>
+                </div>
+
+                <button class="control-btn secondary" id="clear-garden-btn">Clear Garden</button>
+            </div>
+        </section>
+
+        <!-- Stats View -->
+        <section id="stats-view" class="view">
+            <div class="stats-container">
+                <h2 class="stats-title">Practice Statistics</h2>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <span class="stat-icon">⏱</span>
+                        <span class="stat-value" id="total-time">0h 0m</span>
+                        <span class="stat-label">Total Focus Time</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-icon">🎵</span>
+                        <span class="stat-value" id="total-notes">0</span>
+                        <span class="stat-label">Notes Grown</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-icon">🔥</span>
+                        <span class="stat-value" id="current-streak">0</span>
+                        <span class="stat-label">Day Streak</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-icon">⭐</span>
+                        <span class="stat-value" id="best-streak">0</span>
+                        <span class="stat-label">Best Streak</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-icon">📅</span>
+                        <span class="stat-value" id="sessions-today">0</span>
+                        <span class="stat-label">Sessions Today</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-icon">💀</span>
+                        <span class="stat-value" id="abandoned-notes">0</span>
+                        <span class="stat-label">Abandoned Notes</span>
+                    </div>
+                </div>
+
+                <!-- Figured Bass Achievement -->
+                <div class="achievements">
+                    <h3>Figured Bass Achievements</h3>
+                    <div class="achievement-list" id="achievement-list">
+                        <!-- Achievements populated by JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Stay focused. Grow your music. 🎼</p>
+        </footer>
+    </div>
+
+    <!-- Audio elements for sounds -->
+    <audio id="complete-sound" preload="auto">
+        <source src="data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACBhYqFbF1fdH2Onp6jn5eTioB3cWxyfIeRmZ2dnZqVkIqFgH17e3+EipCUlpaTkIyIhYOBgIGDhoqNkJKTk5KRj42LiYiHh4iJi42PkJGRkZCPjo2Mi4qKiouLjI2Oj4+Pj46OjYyMi4uLi4yMjI2NjY2NjY2MjIyLi4uLi4uLjIyMjIyMjIyMjIyLi4uLi4uLi4uLi4yMjIyMjIyMjIyMjIuLi4uLi4uLi4uLi4uLi4yMjIyMjIyMjIyMjIyMi4uLi4uLi4uLi4uLi4uLi4uLi4uLi4uLi4uLi4uLi4uLi4uL" type="audio/wav">
+    </audio>
+
+    <script src="app.js"></script>
+</body>
+</html>
